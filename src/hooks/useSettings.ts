@@ -1,5 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { mmkvStorage } from '../services/mmkvStorage';
+import { StreamAutoPlayMode, StreamAutoPlaySource } from '../utils/streamAutoPlayPolicy';
+
+export type { StreamAutoPlayMode, StreamAutoPlaySource };
 
 // Simple event emitter for settings changes
 class SettingsEventEmitter {
@@ -44,7 +47,14 @@ export interface AppSettings {
   logoSourcePreference: 'metahub' | 'tmdb'; // Preferred source for title logos
   tmdbLanguagePreference: string; // Preferred language for TMDB logos (ISO 639-1 code)
   episodeLayoutStyle: 'vertical' | 'horizontal'; // Layout style for episode cards
-  autoplayBestStream: boolean; // Automatically play the best available stream
+  autoplayBestStream: boolean; // Automatically play the best available stream (master on/off switch)
+  // Stream autoplay advanced settings (active when autoplayBestStream is true)
+  streamAutoPlayMode: StreamAutoPlayMode; // How to select the stream to auto-play
+  streamAutoPlaySource: StreamAutoPlaySource; // Which source layer to consider
+  streamAutoPlaySelectedAddons: string[]; // Limit to these addon IDs (empty = all)
+  streamAutoPlaySelectedPlugins: string[]; // Limit to these plugin IDs (empty = all)
+  streamAutoPlayRegex: string; // Regex pattern for REGEX_MATCH mode
+  streamAutoPlayTimeoutSeconds: number; // Countdown before launching (0 = instant)
   // Local scraper settings
   scraperRepositoryUrl: string; // URL to the scraper repository
   enableLocalScrapers: boolean; // Enable/disable local scraper functionality
@@ -137,6 +147,13 @@ export const DEFAULT_SETTINGS: AppSettings = {
   tmdbLanguagePreference: 'en', // Default to English
   episodeLayoutStyle: 'vertical', // Default to vertical layout for new installs
   autoplayBestStream: false, // Disabled by default for user choice
+  // Stream autoplay advanced defaults
+  streamAutoPlayMode: 'first_stream' as StreamAutoPlayMode,
+  streamAutoPlaySource: 'all_sources' as StreamAutoPlaySource,
+  streamAutoPlaySelectedAddons: [],
+  streamAutoPlaySelectedPlugins: [],
+  streamAutoPlayRegex: '',
+  streamAutoPlayTimeoutSeconds: 3,
   // Local scraper defaults
   scraperRepositoryUrl: '',
   enableLocalScrapers: true,

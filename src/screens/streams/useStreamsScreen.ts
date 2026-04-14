@@ -18,6 +18,11 @@ import { VideoPlayerService } from '../../services/videoPlayerService';
 import { streamCacheService } from '../../services/streamCacheService';
 import { tmdbService } from '../../services/tmdbService';
 import { logger } from '../../utils/logger';
+import {
+  selectAutoPlayStream,
+  orderAddonStreams,
+} from '../../utils/streamAutoPlaySelector';
+import { isAutoPlayEffectivelyEnabled } from '../../utils/streamAutoPlayPolicy';
 import { TABLET_BREAKPOINT } from './constants';
 import {
   filterStreamsByQuality,
@@ -215,51 +220,56 @@ export const useStreamsScreen = () => {
     [settings.excludedLanguages]
   );
 
-  // Get best stream for autoplay
+  // Get best stream for autoplay using full selector logic
   const getBestStream = useCallback(
     (streamsData: GroupedStreams): Stream | null => {
-      if (!streamsData || Object.keys(streamsData).length === 0) {
-        return null;
-      }
+      if (!streamsData || Object.keys(streamsData).length === 0) return null;
 
-      const getProviderPriority = (addonId: string): number => {
-        const installedAddons = stremioService.getInstalledAddons();
-        const addonIndex = installedAddons.findIndex(addon => addon.id === addonId);
-        if (addonIndex !== -1) {
-          return 50 - addonIndex;
-        }
-        return 0;
-      };
+      const installedAddons = stremioService.getInstalledAddons();
+      const installedAddonIds = new Set(installedAddons.map(a => a.id));
+      // Respect installed-addon order, then plugins
+      const addonOrder = installedAddons.map(a => a.id);
 
-      const allStreams: Array<{ stream: Stream; quality: number; providerPriority: number; originalIndex: number }> = [];
+      // Flatten streams respecting the installed-addon order
+      const groupArray = Object.entries(streamsData).map(([addonId, { streams }]) => ({
+        addonId,
+        streams,
+      }));
+      const orderedGroups = orderAddonStreams(groupArray, addonOrder);
 
-      Object.entries(streamsData).forEach(([addonId, { streams }]) => {
+      const flatStreams: Stream[] = [];
+      orderedGroups.forEach(({ streams }) => {
         const qualityFiltered = filterByQuality(streams);
         const filteredStreams = filterByLanguage(qualityFiltered);
-
-        filteredStreams.forEach((stream, index) => {
-          const quality = getQualityNumeric(stream.name || stream.title);
-          const providerPriority = getProviderPriority(addonId);
-          allStreams.push({ stream, quality, providerPriority, originalIndex: index });
-        });
+        flatStreams.push(...filteredStreams);
       });
 
-      if (allStreams.length === 0) return null;
+      if (flatStreams.length === 0) return null;
 
-      // Sort primarily by provider priority, then respect the addon's internal order (originalIndex)
-      // This ensures if an addon lists 1080p before 4K, we pick 1080p
-      allStreams.sort((a, b) => {
-        if (a.providerPriority !== b.providerPriority) return b.providerPriority - a.providerPriority;
-        return a.originalIndex - b.originalIndex;
+      const selected = selectAutoPlayStream(flatStreams, {
+        mode: settings.streamAutoPlayMode,
+        source: settings.streamAutoPlaySource,
+        regexPattern: settings.streamAutoPlayRegex,
+        installedAddonIds,
+        selectedAddons: new Set(settings.streamAutoPlaySelectedAddons),
+        selectedPlugins: new Set(settings.streamAutoPlaySelectedPlugins),
       });
 
-      logger.log(
-        `🎯 Best stream selected: ${allStreams[0].stream.name || allStreams[0].stream.title} (Quality: ${allStreams[0].quality}p)`
-      );
+      if (selected) {
+        logger.log(`🎯 AutoPlay selected: ${selected.name || selected.title} (mode: ${settings.streamAutoPlayMode})`);
+      }
 
-      return allStreams[0].stream;
+      return selected;
     },
-    [filterByQuality, filterByLanguage]
+    [
+      filterByQuality,
+      filterByLanguage,
+      settings.streamAutoPlayMode,
+      settings.streamAutoPlaySource,
+      settings.streamAutoPlayRegex,
+      settings.streamAutoPlaySelectedAddons,
+      settings.streamAutoPlaySelectedPlugins,
+    ]
   );
 
   // Current episode
@@ -601,10 +611,21 @@ export const useStreamsScreen = () => {
   useEffect(() => {
     if (!settingsLoaded) return; // Wait for settings to load
 
-    if (settings.autoplayBestStream && !fromPlayer && !autoplayTriggered) {
+    const autoPlayEnabled =
+      settings.autoplayBestStream &&
+      isAutoPlayEffectivelyEnabled(settings.streamAutoPlayMode, settings.streamAutoPlayRegex);
+
+    if (autoPlayEnabled && !fromPlayer && !autoplayTriggered) {
       setIsAutoplayWaiting(true);
     }
-  }, [settingsLoaded, settings.autoplayBestStream, fromPlayer, autoplayTriggered]);
+  }, [
+    settingsLoaded,
+    settings.autoplayBestStream,
+    settings.streamAutoPlayMode,
+    settings.streamAutoPlayRegex,
+    fromPlayer,
+    autoplayTriggered,
+  ]);
 
   // Reset provider if no longer available
   useEffect(() => {
@@ -688,11 +709,15 @@ export const useStreamsScreen = () => {
 
     checkProviders();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [type, id, episodeId, settings.autoplayBestStream, fromPlayer, settings.enableLocalScrapers]);
+  }, [type, id, episodeId, settings.autoplayBestStream, settings.streamAutoPlayMode, settings.streamAutoPlayRegex, fromPlayer, settings.enableLocalScrapers]);
 
   // Autoplay effect
   useEffect(() => {
-    if (settings.autoplayBestStream && !autoplayTriggered && isAutoplayWaiting) {
+    const autoPlayEnabled =
+      settings.autoplayBestStream &&
+      isAutoPlayEffectivelyEnabled(settings.streamAutoPlayMode, settings.streamAutoPlayRegex);
+
+    if (autoPlayEnabled && !autoplayTriggered && isAutoplayWaiting) {
       const streams = selectedEpisode ? episodeStreams : groupedStreams;
       const hasLoadingStarted = streamsLoadStart !== null;
       const isStillLoading = !hasLoadingStarted || loadingStreams || loadingEpisodeStreams || activeFetchingScrapers.length > 0;
@@ -701,7 +726,7 @@ export const useStreamsScreen = () => {
         const bestStream = getBestStream(streams);
 
         if (bestStream) {
-          logger.log('🚀 Autoplay: Best stream found, starting playback...');
+          logger.log('🚀 Autoplay: Stream selected, starting playback...');
           setAutoplayTriggered(true);
           setIsAutoplayWaiting(false);
           handleStreamPress(bestStream);
@@ -714,6 +739,8 @@ export const useStreamsScreen = () => {
     }
   }, [
     settings.autoplayBestStream,
+    settings.streamAutoPlayMode,
+    settings.streamAutoPlayRegex,
     autoplayTriggered,
     isAutoplayWaiting,
     type,

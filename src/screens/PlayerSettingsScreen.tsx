@@ -9,9 +9,11 @@ import {
   TouchableOpacity,
   StatusBar,
   Switch,
+  TextInput,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useSettings, AppSettings } from '../hooks/useSettings';
+import { StreamAutoPlayMode, StreamAutoPlaySource } from '../utils/streamAutoPlayPolicy';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { useTheme } from '../contexts/ThemeContext';
 import CustomAlert from '../components/CustomAlert';
@@ -300,6 +302,134 @@ const PlayerSettingsScreen: React.FC = () => {
                 />
               </View>
             </View>
+
+            {/* ── Advanced AutoPlay Settings ─────────────────────────────── */}
+            {settings.autoplayBestStream && (
+              <>
+                {/* Mode picker */}
+                <View style={[styles.settingItem, styles.settingItemBorder, { borderTopColor: 'rgba(255,255,255,0.08)', borderTopWidth: 1 }]}>
+                  <View style={styles.settingContent}>
+                    <View style={[styles.settingIconContainer, { backgroundColor: 'rgba(255,255,255,0.1)' }]}>
+                      <MaterialIcons name="tune" size={20} color={currentTheme.colors.primary} />
+                    </View>
+                    <View style={styles.settingText}>
+                      <Text style={[styles.settingTitle, { color: currentTheme.colors.text }]}>
+                        {t('player.autoplay_mode_title')}
+                      </Text>
+                      <Text style={[styles.settingDescription, { color: currentTheme.colors.textMuted }]}>
+                        {t('player.autoplay_mode_desc')}
+                      </Text>
+                    </View>
+                  </View>
+                  <View style={styles.optionButtonsRow}>
+                    {(
+                      [
+                        { id: 'first_stream' as StreamAutoPlayMode, label: t('player.autoplay_mode_first') },
+                        { id: 'regex_match' as StreamAutoPlayMode, label: t('player.autoplay_mode_regex') },
+                      ] as const
+                    ).map(option => (
+                      <TouchableOpacity
+                        key={option.id}
+                        onPress={() => updateSetting('streamAutoPlayMode', option.id)}
+                        style={[
+                          styles.optionButton,
+                          settings.streamAutoPlayMode === option.id && { backgroundColor: currentTheme.colors.primary },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.optionButtonText,
+                            { color: settings.streamAutoPlayMode === option.id ? '#fff' : currentTheme.colors.text },
+                          ]}
+                        >
+                          {option.label}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </View>
+
+                {/* Regex input – only shown in REGEX_MATCH mode */}
+                {settings.streamAutoPlayMode === 'regex_match' && (
+                  <View style={[styles.settingItem, styles.settingItemBorder, { borderTopColor: 'rgba(255,255,255,0.08)', borderTopWidth: 1 }]}>
+                    <View style={styles.settingContent}>
+                      <View style={[styles.settingIconContainer, { backgroundColor: 'rgba(255,255,255,0.1)' }]}>
+                        <MaterialIcons name="search" size={20} color={currentTheme.colors.primary} />
+                      </View>
+                      <View style={styles.settingText}>
+                        <Text style={[styles.settingTitle, { color: currentTheme.colors.text }]}>
+                          {t('player.autoplay_regex_title')}
+                        </Text>
+                        <Text style={[styles.settingDescription, { color: currentTheme.colors.textMuted }]}>
+                          {t('player.autoplay_regex_desc')}
+                        </Text>
+                      </View>
+                    </View>
+                    <TextInput
+                      value={settings.streamAutoPlayRegex}
+                      onChangeText={(value) => updateSetting('streamAutoPlayRegex', value)}
+                      placeholder={t('player.autoplay_regex_placeholder')}
+                      placeholderTextColor={currentTheme.colors.textMuted}
+                      style={[
+                        styles.regexInput,
+                        {
+                          color: currentTheme.colors.text,
+                          borderColor: 'rgba(255,255,255,0.15)',
+                          backgroundColor: 'rgba(255,255,255,0.07)',
+                        },
+                      ]}
+                      autoCapitalize="none"
+                      autoCorrect={false}
+                      spellCheck={false}
+                    />
+                  </View>
+                )}
+
+                {/* Source picker */}
+                <View style={[styles.settingItem, styles.settingItemBorder, { borderTopColor: 'rgba(255,255,255,0.08)', borderTopWidth: 1 }]}>
+                  <View style={styles.settingContent}>
+                    <View style={[styles.settingIconContainer, { backgroundColor: 'rgba(255,255,255,0.1)' }]}>
+                      <MaterialIcons name="source" size={20} color={currentTheme.colors.primary} />
+                    </View>
+                    <View style={styles.settingText}>
+                      <Text style={[styles.settingTitle, { color: currentTheme.colors.text }]}>
+                        {t('player.autoplay_source_title')}
+                      </Text>
+                      <Text style={[styles.settingDescription, { color: currentTheme.colors.textMuted }]}>
+                        {t('player.autoplay_source_desc')}
+                      </Text>
+                    </View>
+                  </View>
+                  <View style={styles.optionButtonsRow}>
+                    {(
+                      [
+                        { id: 'all_sources' as StreamAutoPlaySource, label: t('player.autoplay_source_all') },
+                        { id: 'installed_addons_only' as StreamAutoPlaySource, label: t('player.autoplay_source_addons') },
+                        { id: 'plugins_only' as StreamAutoPlaySource, label: t('player.autoplay_source_plugins') },
+                      ] as const
+                    ).map(option => (
+                      <TouchableOpacity
+                        key={option.id}
+                        onPress={() => updateSetting('streamAutoPlaySource', option.id)}
+                        style={[
+                          styles.optionButton,
+                          settings.streamAutoPlaySource === option.id && { backgroundColor: currentTheme.colors.primary },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.optionButtonText,
+                            { color: settings.streamAutoPlaySource === option.id ? '#fff' : currentTheme.colors.text },
+                          ]}
+                        >
+                          {option.label}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </View>
+              </>
+            )}
 
 
 
@@ -668,6 +798,16 @@ const styles = StyleSheet.create({
   optionButtonText: {
     fontSize: 13,
     fontWeight: '600',
+  },
+  regexInput: {
+    marginTop: 10,
+    marginHorizontal: 52,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 8,
+    borderWidth: 1,
+    fontSize: 14,
+    fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
 });
 
