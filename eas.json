@@ -9,13 +9,15 @@
         "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       },
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "prebuildCommand": null
     },
     "preview": {
       "env": {
         "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       },
-      "distribution": "internal"
+      "distribution": "internal",
+      "prebuildCommand": null
     },
     "production": {
       "env": {
@@ -23,6 +25,7 @@
       },
       "autoIncrement": true,
       "extends": "apk",
+      "prebuildCommand": null,
       "android": {
         "buildType": "apk",
         "gradleCommand": ":app:assembleRelease",
@@ -34,6 +37,7 @@
         "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       },
       "distribution": "store",
+      "prebuildCommand": null,
       "android": {
         "buildType": "app-bundle"
       }
@@ -42,6 +46,7 @@
       "env": {
         "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       },
+      "prebuildCommand": null,
       "android": {
         "buildType": "apk",
         "gradleCommand": ":app:assembleRelease"
