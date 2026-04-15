@@ -7,7 +7,7 @@ buildscript {
     compileSdkVersion = 36
     targetSdkVersion = 35
     castFrameworkVersion = "22.1.0"
-    ndkVersion = "29.0.14206865" // Required for libmpv AAR built with NDK r29
+    ndkVersion = "30.0.14904198" // Required for libmpv AAR built with NDK r29
   }
   repositories {
     google()

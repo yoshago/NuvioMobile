@@ -38,6 +38,7 @@
         <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="nuvio"/>
         <data android:scheme="exp+nuvio"/>
+        <data android:scheme="exp+nuvioshaag"/>
       </intent-filter>
     </activity>
   </application>
