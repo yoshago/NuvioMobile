@@ -6,8 +6,8 @@ dist
 *.log
 
 # Native directories (if you're not customizing them)
-ios
-android
+/ios
+/android
 
 # Big assets (only if unused in app)
 *.mp4

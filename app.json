@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Nuvio",
-    "slug": "nuvio",
+    "slug": "nuvioshaag",
     "version": "1.4.4",
     "orientation": "default",
     "backgroundColor": "#020404",
@@ -71,10 +71,23 @@
     },
     "extra": {
       "eas": {
-        "projectId": "909107b8-fe61-45ce-b02f-b02510d306a6"
+        "projectId": "7d96ea7a-2083-46e1-ae1b-643f064c4d52",
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "LiveActivity",
+                  "bundleIdentifier": "com.nuvio.hub.LiveActivity",
+                  "entitlements": {}
+                }
+              ]
+            }
+          }
+        }
       }
     },
-    "owner": "nayifleo",
+    "owner": "yoshagos-organization",
     "plugins": [
       "expo-live-activity",
       [

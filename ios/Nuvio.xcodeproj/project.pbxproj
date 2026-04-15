@@ -29,6 +29,8 @@
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 		F1924CDEBB5847D8A1AFD925 /* LiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 37E2BF6107484CD098F81560 /* LiveActivity.appex */; };
 		F4B2944DA5D06650F3B40F2A /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9B2F28305B8518622853186 /* ExpoModulesProvider.swift */; };
+		1B5956BE5DC446B0A625B4D7 /* LiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7B0FBB8B69C14E109349971F /* LiveActivity.appex */; };
+		B670155E3E2142E8AE10DEE8 /* LiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5F80A94E9C9E45798BB61975 /* LiveActivity.appex */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,6 +39,20 @@
 			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = BB0FA6CBF7FD404994DB1E52;
+			remoteInfo = LiveActivity;
+		};
+		B956355EB2BA4A46B4CFDC2D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AAA4E24315BF4928BD268871;
+			remoteInfo = LiveActivity;
+		};
+		4BD74100F31B45EDAD568F52 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 99629A42C5D341E4877283FC;
 			remoteInfo = LiveActivity;
 		};
 /* End PBXContainerItemProxy section */
@@ -49,9 +65,31 @@
 			dstSubfolderSpec = 13;
 			files = (
 				F1924CDEBB5847D8A1AFD925 /* LiveActivity.appex in Embed Foundation Extensions */,
+				1B5956BE5DC446B0A625B4D7 /* LiveActivity.appex in Embed Foundation Extensions */,
+				B670155E3E2142E8AE10DEE8 /* LiveActivity.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0B0F6ADE1FC4F22B5146692 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			name = "Embed Foundation Extensions";
+			dstPath = "";
+			dstSubfolderSpec = 13;
+		};
+		B78BC22CFE0C4062B3C5B731 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			name = "Embed Foundation Extensions";
+			dstPath = "";
+			dstSubfolderSpec = 13;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
@@ -86,6 +124,8 @@
 		F03926C841844CC38C468345 /* Image+dynamic.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; path = "Image+dynamic.swift"; sourceTree = "<group>"; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Nuvio/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* Nuvio-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "Nuvio-Bridging-Header.h"; path = "Nuvio/Nuvio-Bridging-Header.h"; sourceTree = "<group>"; };
+		7B0FBB8B69C14E109349971F /* LiveActivity.appex */ = {isa = PBXFileReference; name = "LiveActivity.appex"; path = "LiveActivity.appex"; sourceTree = BUILT_PRODUCTS_DIR; fileEncoding = undefined; lastKnownFileType = undefined; explicitFileType = wrapper.app-extension; includeInIndex = 0; };
+		5F80A94E9C9E45798BB61975 /* LiveActivity.appex */ = {isa = PBXFileReference; name = "LiveActivity.appex"; path = "LiveActivity.appex"; sourceTree = BUILT_PRODUCTS_DIR; fileEncoding = undefined; lastKnownFileType = undefined; explicitFileType = wrapper.app-extension; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -98,6 +138,20 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		2341847DAC4A41A89AA0DED2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4BFAB80C75224EB8B9E99023 /* Embed Foundation Extensions */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E076B77AEF54AB4AFC3DD9F /* Embed Foundation Extensions */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -170,6 +224,8 @@
 				6BFD9CA52F844119ABE664C4 /* LiveActivity */,
 				94DA158AE0BA28C86D2B8468 /* Pods */,
 				FD98B8AFFD47909E52F111EF /* ExpoModulesProviders */,
+				A912068FE86E42E5A55697E0 /* LiveActivity */,
+				97238B2F25B641E2947CC0A5 /* LiveActivity */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -181,6 +237,8 @@
 			children = (
 				13B07F961A680F5B00A75B9A /* Nuvio.app */,
 				37E2BF6107484CD098F81560 /* LiveActivity.appex */,
+				7B0FBB8B69C14E109349971F /* LiveActivity.appex */,
+				5F80A94E9C9E45798BB61975 /* LiveActivity.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -219,6 +277,46 @@
 			name = ExpoModulesProviders;
 			sourceTree = "<group>";
 		};
+		A912068FE86E42E5A55697E0 /* LiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				B36264437D84461BBC2BB706 /* Color+hex.swift */,
+				3A20BAB83F6E40D880665E14 /* Date+toTimerInterval.swift */,
+				F03926C841844CC38C468345 /* Image+dynamic.swift */,
+				3182DD61A7C04BD383DBB4B0 /* LiveActivityView.swift */,
+				9C77B925A48A4711B3B59C6A /* LiveActivityWidget.swift */,
+				1B775F1944CB4E2EB043DB23 /* LiveActivityWidgetBundle.swift */,
+				65BDE00720574797863FA748 /* View+applyIfPresent.swift */,
+				A0AC8A8984F4495492E13EFD /* View+applyWidgetURL.swift */,
+				D296491CC4F4406182E2A2BC /* ViewHelpers.swift */,
+				E93B94AE2F7240878D655B2F /* Info.plist */,
+				348452A2DFC344C2BC70A974 /* Assets.xcassets */,
+				0E5AC167979645D9ADB47923 /* LiveActivity.entitlements */,
+			);
+			name = LiveActivity;
+			path = LiveActivity;
+			sourceTree = "<group>";
+		};
+		97238B2F25B641E2947CC0A5 /* LiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				B36264437D84461BBC2BB706 /* Color+hex.swift */,
+				3A20BAB83F6E40D880665E14 /* Date+toTimerInterval.swift */,
+				F03926C841844CC38C468345 /* Image+dynamic.swift */,
+				3182DD61A7C04BD383DBB4B0 /* LiveActivityView.swift */,
+				9C77B925A48A4711B3B59C6A /* LiveActivityWidget.swift */,
+				1B775F1944CB4E2EB043DB23 /* LiveActivityWidgetBundle.swift */,
+				65BDE00720574797863FA748 /* View+applyIfPresent.swift */,
+				A0AC8A8984F4495492E13EFD /* View+applyWidgetURL.swift */,
+				D296491CC4F4406182E2A2BC /* ViewHelpers.swift */,
+				E93B94AE2F7240878D655B2F /* Info.plist */,
+				348452A2DFC344C2BC70A974 /* Assets.xcassets */,
+				0E5AC167979645D9ADB47923 /* LiveActivity.entitlements */,
+			);
+			name = LiveActivity;
+			path = LiveActivity;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -236,11 +334,15 @@
 				7D1788E2D4EF42D9BD43136D /* Upload Debug Symbols to Sentry */,
 				8773BA7C99F44506A4A25842 /* Embed Foundation Extensions */,
 				0014ED4AAB03BFF76DF3B778 /* [CP] Embed Pods Frameworks */,
+				C0B0F6ADE1FC4F22B5146692 /* Embed Foundation Extensions */,
+				B78BC22CFE0C4062B3C5B731 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				65AA2578A3174CBBAFE7AF11 /* PBXTargetDependency */,
+				F0D956185AFC426B9C4E9FA8 /* PBXTargetDependency */,
+				FF4A8A35938B4A5E99099047 /* PBXTargetDependency */,
 			);
 			name = Nuvio;
 			productName = Nuvio;
@@ -264,6 +366,40 @@
 			productReference = 37E2BF6107484CD098F81560 /* LiveActivity.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		AAA4E24315BF4928BD268871 /* LiveActivity */ = {
+			isa = PBXNativeTarget;
+			name = LiveActivity;
+			productName = LiveActivity;
+			productReference = 7B0FBB8B69C14E109349971F;
+			productType = "com.apple.product-type.app-extension";
+			buildConfigurationList = AD29648DAC034DC2ACF06F1A;
+			buildPhases = (
+				E80A8B0B7FE34D33A9E4466E /* Embed Foundation Extensions */,
+				4BFAB80C75224EB8B9E99023 /* Embed Foundation Extensions */,
+				10AB7938FB2744929AA8A389 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+		};
+		99629A42C5D341E4877283FC /* LiveActivity */ = {
+			isa = PBXNativeTarget;
+			name = LiveActivity;
+			productName = LiveActivity;
+			productReference = 5F80A94E9C9E45798BB61975;
+			productType = "com.apple.product-type.app-extension";
+			buildConfigurationList = EB32D1585BFA49F389EAEF37;
+			buildPhases = (
+				58C71F906D35498683F78016 /* Embed Foundation Extensions */,
+				7E076B77AEF54AB4AFC3DD9F /* Embed Foundation Extensions */,
+				324A020CD790439DA463F970 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -282,6 +418,12 @@
 						LastSwiftMigration = 1250;
 						ProvisioningStyle = Automatic;
 					};
+					AAA4E24315BF4928BD268871 = {
+						LastSwiftMigration = 1250;
+					};
+					99629A42C5D341E4877283FC = {
+						LastSwiftMigration = 1250;
+					};
 				};
 			};
 			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "Nuvio" */;
@@ -299,6 +441,8 @@
 			targets = (
 				13B07F861A680F5B00A75B9A /* Nuvio */,
 				BB0FA6CBF7FD404994DB1E52 /* LiveActivity */,
+				AAA4E24315BF4928BD268871 /* LiveActivity */,
+				99629A42C5D341E4877283FC /* LiveActivity */,
 			);
 		};
 /* End PBXProject section */
@@ -316,6 +460,22 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		466E6B41B3D44B44941DC4FF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				357A8847EA6B42B792A617D4 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10AB7938FB2744929AA8A389 /* Embed Foundation Extensions */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				357A8847EA6B42B792A617D4 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		324A020CD790439DA463F970 /* Embed Foundation Extensions */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -569,6 +729,38 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E80A8B0B7FE34D33A9E4466E /* Embed Foundation Extensions */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9BE191900481495083B7ECC1 /* "Color+hex.swift" in Sources */,
+				3A4B91216E8D486E9000CD6C /* "Date+toTimerInterval.swift" in Sources */,
+				B3BB1BBDA8C742DC9A32EACF /* "Image+dynamic.swift" in Sources */,
+				D102CD3E3CCC4B83AC0F4DBE /* LiveActivityView.swift in Sources */,
+				DEB0D346CF964886AD06A268 /* LiveActivityWidget.swift in Sources */,
+				4F1568831D134295A56C0263 /* LiveActivityWidgetBundle.swift in Sources */,
+				0512F937B36046F581AF6A55 /* "View+applyIfPresent.swift" in Sources */,
+				94F843501BFD40C384CBB500 /* "View+applyWidgetURL.swift" in Sources */,
+				7069406A1E324608A86CC6C9 /* ViewHelpers.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		58C71F906D35498683F78016 /* Embed Foundation Extensions */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9BE191900481495083B7ECC1 /* "Color+hex.swift" in Sources */,
+				3A4B91216E8D486E9000CD6C /* "Date+toTimerInterval.swift" in Sources */,
+				B3BB1BBDA8C742DC9A32EACF /* "Image+dynamic.swift" in Sources */,
+				D102CD3E3CCC4B83AC0F4DBE /* LiveActivityView.swift in Sources */,
+				DEB0D346CF964886AD06A268 /* LiveActivityWidget.swift in Sources */,
+				4F1568831D134295A56C0263 /* LiveActivityWidgetBundle.swift in Sources */,
+				0512F937B36046F581AF6A55 /* "View+applyIfPresent.swift" in Sources */,
+				94F843501BFD40C384CBB500 /* "View+applyWidgetURL.swift" in Sources */,
+				7069406A1E324608A86CC6C9 /* ViewHelpers.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -576,6 +768,16 @@
 			isa = PBXTargetDependency;
 			target = BB0FA6CBF7FD404994DB1E52 /* LiveActivity */;
 			targetProxy = DBC6C07FF91444EEAB5F4C66 /* PBXContainerItemProxy */;
+		};
+		F0D956185AFC426B9C4E9FA8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AAA4E24315BF4928BD268871 /* LiveActivity */;
+			targetProxy = B956355EB2BA4A46B4CFDC2D /* PBXContainerItemProxy */;
+		};
+		FF4A8A35938B4A5E99099047 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 99629A42C5D341E4877283FC /* LiveActivity */;
+			targetProxy = 4BD74100F31B45EDAD568F52 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -610,7 +812,7 @@
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.nuvio.hub;
-				PRODUCT_NAME = Nuvio;
+				PRODUCT_NAME = "Nuvio";
 				SWIFT_OBJC_BRIDGING_HEADER = "Nuvio/Nuvio-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -644,7 +846,7 @@
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.nuvio.hub;
-				PRODUCT_NAME = Nuvio;
+				PRODUCT_NAME = "Nuvio";
 				SWIFT_OBJC_BRIDGING_HEADER = "Nuvio/Nuvio-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -818,6 +1020,88 @@
 			};
 			name = Release;
 		};
+		3034CD67793944BBA565AB67 /* Debug */ = {
+			name = Debug;
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				INFOPLIST_FILE = LiveActivity/Info.plist;
+				CURRENT_PROJECT_VERSION = "40";
+				IPHONEOS_DEPLOYMENT_TARGET = "16.2";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nuvio.hub.LiveActivity";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_KEY_CFBundleDisplayName = LiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				MARKETING_VERSION = "1.4.4";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				CODE_SIGN_ENTITLEMENTS = "LiveActivity/LiveActivity.entitlements";
+				APPLICATION_EXTENSION_API_ONLY = "YES";
+				DEVELOPMENT_TEAM = 8QBDZ766S3;
+			};
+		};
+		7EDD1AD367FD455AB8EAFB3A /* Release */ = {
+			name = Release;
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				INFOPLIST_FILE = LiveActivity/Info.plist;
+				CURRENT_PROJECT_VERSION = "40";
+				IPHONEOS_DEPLOYMENT_TARGET = "16.2";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nuvio.hub.LiveActivity";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_KEY_CFBundleDisplayName = LiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				MARKETING_VERSION = "1.4.4";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				CODE_SIGN_ENTITLEMENTS = "LiveActivity/LiveActivity.entitlements";
+				APPLICATION_EXTENSION_API_ONLY = "YES";
+				DEVELOPMENT_TEAM = 8QBDZ766S3;
+			};
+		};
+		A3206B69D2CD48209BA24626 /* Debug */ = {
+			name = Debug;
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				INFOPLIST_FILE = LiveActivity/Info.plist;
+				CURRENT_PROJECT_VERSION = "40";
+				IPHONEOS_DEPLOYMENT_TARGET = "16.2";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nuvio.hub.LiveActivity";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_KEY_CFBundleDisplayName = LiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				MARKETING_VERSION = "1.4.4";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				CODE_SIGN_ENTITLEMENTS = "LiveActivity/LiveActivity.entitlements";
+				APPLICATION_EXTENSION_API_ONLY = "YES";
+			};
+		};
+		2B9312798E734A878B7124B2 /* Release */ = {
+			name = Release;
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				INFOPLIST_FILE = LiveActivity/Info.plist;
+				CURRENT_PROJECT_VERSION = "40";
+				IPHONEOS_DEPLOYMENT_TARGET = "16.2";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nuvio.hub.LiveActivity";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_KEY_CFBundleDisplayName = LiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				MARKETING_VERSION = "1.4.4";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				CODE_SIGN_ENTITLEMENTS = "LiveActivity/LiveActivity.entitlements";
+				APPLICATION_EXTENSION_API_ONLY = "YES";
+			};
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -844,6 +1128,24 @@
 			buildConfigurations = (
 				83CBBA201A601CBA00E9B192 /* Debug */,
 				83CBBA211A601CBA00E9B192 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AD29648DAC034DC2ACF06F1A /* Build configuration list for PBXNativeTarget "LiveActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3034CD67793944BBA565AB67 /* Debug */,
+				7EDD1AD367FD455AB8EAFB3A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EB32D1585BFA49F389EAEF37 /* Build configuration list for PBXNativeTarget "LiveActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3206B69D2CD48209BA24626 /* Debug */,
+				2B9312798E734A878B7124B2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
